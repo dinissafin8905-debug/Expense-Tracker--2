@@ -8,7 +8,7 @@ class ExpenseTracker:
     def __init__(self, root):
         self.root = root
         self.root.title("Expense Tracker - Трекер расходов")
-        self.root.geometry("1400x850")
+        self.root.geometry("1300x750")  # Уменьшил размер окна
         self.root.configure(bg='#1a1a2e')
         
         # Данные
@@ -31,20 +31,20 @@ class ExpenseTracker:
     def create_widgets(self):
         # Заголовок
         title_frame = tk.Frame(self.root, bg='#1a1a2e')
-        title_frame.pack(fill='x', padx=10, pady=10)
+        title_frame.pack(fill='x', padx=10, pady=5)
         
         tk.Label(title_frame, text="💰 EXPENSE TRACKER", 
-                font=('Arial', 24, 'bold'), fg='#00d4ff', bg='#1a1a2e').pack()
+                font=('Arial', 20, 'bold'), fg='#00d4ff', bg='#1a1a2e').pack()
         
         tk.Label(title_frame, text="Трекер личных расходов", 
-                font=('Arial', 12), fg='#e0e0e0', bg='#1a1a2e').pack()
+                font=('Arial', 10), fg='#e0e0e0', bg='#1a1a2e').pack()
         
         tk.Label(title_frame, text="© Садыкова Назгуль Филюзовна, 9 класс, 2026 г.", 
-                font=('Arial', 10), fg='#f39c12', bg='#1a1a2e').pack(pady=5)
+                font=('Arial', 9), fg='#f39c12', bg='#1a1a2e').pack(pady=2)
         
         # Основная панель
         main_frame = tk.Frame(self.root, bg='#1a1a2e')
-        main_frame.pack(fill='both', expand=True, padx=20, pady=10)
+        main_frame.pack(fill='both', expand=True, padx=15, pady=5)
         
         # Левая панель
         left_panel = tk.Frame(main_frame, bg='#1a1a2e')
@@ -56,109 +56,117 @@ class ExpenseTracker:
         
         # ===== ЛЕВАЯ ПАНЕЛЬ - ДОБАВЛЕНИЕ =====
         add_frame = tk.LabelFrame(left_panel, text=" ➕ ДОБАВИТЬ РАСХОД ", 
-                                   font=('Arial', 12, 'bold'), 
+                                   font=('Arial', 11, 'bold'), 
                                    fg='#00d4ff', bg='#16213e')
         add_frame.pack(fill='x', pady=5, padx=5)
         
         fields_frame = tk.Frame(add_frame, bg='#16213e')
-        fields_frame.pack(padx=20, pady=20)
+        fields_frame.pack(padx=15, pady=15)
         
         # Сумма
-        tk.Label(fields_frame, text="💰 Сумма (₽):", font=('Arial', 11, 'bold'), 
-                fg='white', bg='#16213e').grid(row=0, column=0, sticky='w', pady=8)
-        self.amount_entry = tk.Entry(fields_frame, width=20, font=('Arial', 12), bg='white')
-        self.amount_entry.grid(row=0, column=1, padx=10, pady=8)
+        tk.Label(fields_frame, text="💰 Сумма (₽):", font=('Arial', 10, 'bold'), 
+                fg='white', bg='#16213e').grid(row=0, column=0, sticky='w', pady=5)
+        self.amount_entry = tk.Entry(fields_frame, width=18, font=('Arial', 11), bg='white')
+        self.amount_entry.grid(row=0, column=1, padx=8, pady=5)
         
         # Категория
-        tk.Label(fields_frame, text="📂 Категория:", font=('Arial', 11, 'bold'), 
-                fg='white', bg='#16213e').grid(row=1, column=0, sticky='w', pady=8)
+        tk.Label(fields_frame, text="📂 Категория:", font=('Arial', 10, 'bold'), 
+                fg='white', bg='#16213e').grid(row=1, column=0, sticky='w', pady=5)
         self.category_combo = ttk.Combobox(fields_frame, values=self.categories, 
-                                           width=17, font=('Arial', 11))
+                                           width=15, font=('Arial', 10))
         self.category_combo.set('🍕 Еда')
-        self.category_combo.grid(row=1, column=1, padx=10, pady=8)
+        self.category_combo.grid(row=1, column=1, padx=8, pady=5)
         
         # Дата
-        tk.Label(fields_frame, text="📅 Дата (ГГГГ-ММ-ДД):", font=('Arial', 11, 'bold'), 
-                fg='white', bg='#16213e').grid(row=2, column=0, sticky='w', pady=8)
-        self.date_entry = tk.Entry(fields_frame, width=20, font=('Arial', 12), bg='white')
+        tk.Label(fields_frame, text="📅 Дата (ГГГГ-ММ-ДД):", font=('Arial', 10, 'bold'), 
+                fg='white', bg='#16213e').grid(row=2, column=0, sticky='w', pady=5)
+        self.date_entry = tk.Entry(fields_frame, width=18, font=('Arial', 11), bg='white')
         self.date_entry.insert(0, datetime.now().strftime("%Y-%m-%d"))
-        self.date_entry.grid(row=2, column=1, padx=10, pady=8)
+        self.date_entry.grid(row=2, column=1, padx=8, pady=5)
         
         # Кнопка добавления
         tk.Button(fields_frame, text="➕ ДОБАВИТЬ РАСХОД", command=self.add_expense,
-                 bg='#00d4ff', fg='#1a1a2e', font=('Arial', 12, 'bold'),
-                 padx=15, pady=10, cursor='hand2').grid(row=3, column=0, columnspan=2, pady=20)
+                 bg='#00d4ff', fg='#1a1a2e', font=('Arial', 11, 'bold'),
+                 padx=10, pady=8, cursor='hand2').grid(row=3, column=0, columnspan=2, pady=15)
         
         # ===== ЛЕВАЯ ПАНЕЛЬ - СТАТИСТИКА =====
         stats_frame = tk.LabelFrame(left_panel, text=" 📊 СТАТИСТИКА ", 
-                                     font=('Arial', 12, 'bold'), 
+                                     font=('Arial', 11, 'bold'), 
                                      fg='#00d4ff', bg='#16213e')
         stats_frame.pack(fill='both', expand=True, pady=5, padx=5)
         
-        self.stats_text = tk.Text(stats_frame, height=14, width=40,
+        stats_container = tk.Frame(stats_frame, bg='#16213e')
+        stats_container.pack(fill='both', expand=True, padx=5, pady=5)
+        
+        self.stats_text = tk.Text(stats_container, height=10, width=38,
                                   bg='#16213e', fg='#00d4ff',
-                                  font=('Consolas', 9), wrap='word',
+                                  font=('Consolas', 8), wrap='word',
                                   relief='flat', borderwidth=0)
-        self.stats_text.pack(padx=10, pady=10)
+        
+        stats_scroll = ttk.Scrollbar(stats_container, orient='vertical', command=self.stats_text.yview)
+        self.stats_text.configure(yscrollcommand=stats_scroll.set)
+        
+        self.stats_text.pack(side='left', fill='both', expand=True)
+        stats_scroll.pack(side='right', fill='y')
         
         # ===== ПРАВАЯ ПАНЕЛЬ - ФИЛЬТРЫ =====
         filter_frame = tk.LabelFrame(right_panel, text=" 🔍 ФИЛЬТРАЦИЯ ", 
-                                      font=('Arial', 12, 'bold'), 
+                                      font=('Arial', 11, 'bold'), 
                                       fg='#00d4ff', bg='#16213e')
         filter_frame.pack(fill='x', pady=5, padx=5)
         
         filter_inner = tk.Frame(filter_frame, bg='#16213e')
-        filter_inner.pack(padx=15, pady=15)
+        filter_inner.pack(padx=10, pady=10)
         
-        tk.Label(filter_inner, text="Категория:", font=('Arial', 10, 'bold'), 
-                fg='white', bg='#16213e').grid(row=0, column=0, sticky='w', pady=5)
+        tk.Label(filter_inner, text="Категория:", font=('Arial', 9, 'bold'), 
+                fg='white', bg='#16213e').grid(row=0, column=0, sticky='w', pady=3)
         
         self.filter_category_combo = ttk.Combobox(filter_inner, 
                                                   values=['все'] + self.categories, 
-                                                  width=18, font=('Arial', 10))
+                                                  width=16, font=('Arial', 9))
         self.filter_category_combo.set('все')
-        self.filter_category_combo.grid(row=0, column=1, padx=10, pady=5)
+        self.filter_category_combo.grid(row=0, column=1, padx=8, pady=3)
         
-        tk.Label(filter_inner, text="Дата от (ГГГГ-ММ-ДД):", font=('Arial', 10, 'bold'), 
-                fg='white', bg='#16213e').grid(row=1, column=0, sticky='w', pady=5)
-        self.filter_date_from_entry = tk.Entry(filter_inner, width=15, font=('Arial', 10))
-        self.filter_date_from_entry.grid(row=1, column=1, padx=10, pady=5)
+        tk.Label(filter_inner, text="Дата от (ГГГГ-ММ-ДД):", font=('Arial', 9, 'bold'), 
+                fg='white', bg='#16213e').grid(row=1, column=0, sticky='w', pady=3)
+        self.filter_date_from_entry = tk.Entry(filter_inner, width=13, font=('Arial', 9))
+        self.filter_date_from_entry.grid(row=1, column=1, padx=8, pady=3)
         
-        tk.Label(filter_inner, text="Дата до (ГГГГ-ММ-ДД):", font=('Arial', 10, 'bold'), 
-                fg='white', bg='#16213e').grid(row=2, column=0, sticky='w', pady=5)
-        self.filter_date_to_entry = tk.Entry(filter_inner, width=15, font=('Arial', 10))
-        self.filter_date_to_entry.grid(row=2, column=1, padx=10, pady=5)
+        tk.Label(filter_inner, text="Дата до (ГГГГ-ММ-ДД):", font=('Arial', 9, 'bold'), 
+                fg='white', bg='#16213e').grid(row=2, column=0, sticky='w', pady=3)
+        self.filter_date_to_entry = tk.Entry(filter_inner, width=13, font=('Arial', 9))
+        self.filter_date_to_entry.grid(row=2, column=1, padx=8, pady=3)
         
         btn_frame = tk.Frame(filter_inner, bg='#16213e')
-        btn_frame.grid(row=3, column=0, columnspan=2, pady=15)
+        btn_frame.grid(row=3, column=0, columnspan=2, pady=10)
         
-        tk.Button(btn_frame, text="🔍 ПРИМЕНИТЬ ФИЛЬТР", command=self.apply_filter,
-                 bg='#0f3460', fg='white', font=('Arial', 10, 'bold'),
-                 cursor='hand2', padx=15, pady=5).pack(side='left', padx=5)
+        tk.Button(btn_frame, text="🔍 ПРИМЕНИТЬ", command=self.apply_filter,
+                 bg='#0f3460', fg='white', font=('Arial', 9, 'bold'),
+                 cursor='hand2', padx=10, pady=3).pack(side='left', padx=3)
         
-        tk.Button(btn_frame, text="🔄 СБРОСИТЬ ФИЛЬТР", command=self.reset_filter,
-                 bg='#533483', fg='white', font=('Arial', 10, 'bold'),
-                 cursor='hand2', padx=15, pady=5).pack(side='left', padx=5)
+        tk.Button(btn_frame, text="🔄 СБРОСИТЬ", command=self.reset_filter,
+                 bg='#533483', fg='white', font=('Arial', 9, 'bold'),
+                 cursor='hand2', padx=10, pady=3).pack(side='left', padx=3)
         
         # ===== ПРАВАЯ ПАНЕЛЬ - ТАБЛИЦА =====
         table_frame = tk.LabelFrame(right_panel, text=" 📋 СПИСОК РАСХОДОВ ", 
-                                     font=('Arial', 12, 'bold'), 
+                                     font=('Arial', 11, 'bold'), 
                                      fg='#00d4ff', bg='#16213e')
         table_frame.pack(fill='both', expand=True, pady=5, padx=5)
         
         table_container = tk.Frame(table_frame, bg='#16213e')
-        table_container.pack(fill='both', expand=True, padx=10, pady=10)
+        table_container.pack(fill='both', expand=True, padx=8, pady=8)
         
         columns = ('date', 'category', 'amount')
-        self.tree = ttk.Treeview(table_container, columns=columns, show='headings', height=12)
+        self.tree = ttk.Treeview(table_container, columns=columns, show='headings', height=7)
         
         self.tree.heading('date', text='📅 ДАТА')
         self.tree.heading('category', text='📂 КАТЕГОРИЯ')
         self.tree.heading('amount', text='💰 СУММА (₽)')
         
-        self.tree.column('date', width=120, anchor='center')
-        self.tree.column('category', width=180, anchor='center')
-        self.tree.column('amount', width=120, anchor='center')
+        self.tree.column('date', width=100, anchor='center')
+        self.tree.column('category', width=150, anchor='center')
+        self.tree.column('amount', width=100, anchor='center')
         
         scroll_y = ttk.Scrollbar(table_container, orient='vertical', command=self.tree.yview)
         scroll_x = ttk.Scrollbar(table_container, orient='horizontal', command=self.tree.xview)
@@ -170,231 +178,93 @@ class ExpenseTracker:
         
         # ===== ПРАВАЯ ПАНЕЛЬ - КНОПКИ JSON =====
         json_frame = tk.LabelFrame(right_panel, text=" 💾 РАБОТА С ДАННЫМИ ", 
-                                    font=('Arial', 12, 'bold'), 
+                                    font=('Arial', 11, 'bold'), 
                                     fg='#00d4ff', bg='#16213e')
         json_frame.pack(fill='x', pady=5, padx=5)
         
         json_buttons = tk.Frame(json_frame, bg='#16213e')
-        json_buttons.pack(fill='x', padx=15, pady=15)
+        json_buttons.pack(fill='x', padx=10, pady=10)
         
-        tk.Button(json_buttons, text="💾 СОХРАНИТЬ В JSON", command=self.save_json,
-                 bg='#0f3460', fg='white', font=('Arial', 11, 'bold'),
-                 cursor='hand2', pady=10).pack(side='left', padx=5, expand=True, fill='x')
+        tk.Button(json_buttons, text="💾 СОХРАНИТЬ", command=self.save_json,
+                 bg='#0f3460', fg='white', font=('Arial', 10, 'bold'),
+                 cursor='hand2', pady=6).pack(side='left', padx=3, expand=True, fill='x')
         
-        tk.Button(json_buttons, text="📂 ЗАГРУЗИТЬ ИЗ JSON", command=self.load_json,
-                 bg='#0f3460', fg='white', font=('Arial', 11, 'bold'),
-                 cursor='hand2', pady=10).pack(side='left', padx=5, expand=True, fill='x')
+        tk.Button(json_buttons, text="📂 ЗАГРУЗИТЬ", command=self.load_json,
+                 bg='#0f3460', fg='white', font=('Arial', 10, 'bold'),
+                 cursor='hand2', pady=6).pack(side='left', padx=3, expand=True, fill='x')
         
-        tk.Button(json_buttons, text="🗑️ ОЧИСТИТЬ ВСЁ", command=self.clear_all,
-                 bg='#e94560', fg='white', font=('Arial', 11, 'bold'),
-                 cursor='hand2', pady=10).pack(side='left', padx=5, expand=True, fill='x')
+        tk.Button(json_buttons, text="🗑️ ОЧИСТИТЬ", command=self.clear_all,
+                 bg='#e94560', fg='white', font=('Arial', 10, 'bold'),
+                 cursor='hand2', pady=6).pack(side='left', padx=3, expand=True, fill='x')
         
         self.file_info = tk.Label(json_frame, text=f"📄 Файл: {self.current_file}", 
-                                  font=('Arial', 9), fg='#95a5a6', bg='#16213e')
-        self.file_info.pack(pady=10)
+                                  font=('Arial', 8), fg='#95a5a6', bg='#16213e')
+        self.file_info.pack(pady=5)
         
-        # ===== ПОДРОБНАЯ ИНСТРУКЦИЯ =====
-        self.create_detailed_instruction(right_panel)
+        # ===== КРАТКАЯ ИНСТРУКЦИЯ =====
+        self.create_short_instruction(right_panel)
     
-    def create_detailed_instruction(self, parent):
-        """Создание подробной инструкции"""
-        instr_frame = tk.LabelFrame(parent, text=" 📖 ПОДРОБНАЯ ИНСТРУКЦИЯ ", 
-                                    font=('Arial', 12, 'bold'), 
+    def create_short_instruction(self, parent):
+        """Создание компактной инструкции с прокруткой"""
+        instr_frame = tk.LabelFrame(parent, text=" 📖 БЫСТРАЯ ИНСТРУКЦИЯ ", 
+                                    font=('Arial', 11, 'bold'), 
                                     fg='#00d4ff', bg='#16213e')
         instr_frame.pack(fill='both', expand=True, pady=5, padx=5)
         
-        # Создаем текстовый виджет с прокруткой
         text_frame = tk.Frame(instr_frame, bg='#16213e')
-        text_frame.pack(fill='both', expand=True, padx=10, pady=10)
+        text_frame.pack(fill='both', expand=True, padx=8, pady=8)
         
-        instr_text = tk.Text(text_frame, height=20, width=85,
-                             bg='#16213e', fg='#00d4ff',
-                             font=('Courier', 9), wrap='word',
-                             relief='flat', borderwidth=0)
+        instr_text = tk.Text(text_frame, 
+                             bg='#16213e', 
+                             fg='#00d4ff',
+                             font=('Consolas', 8), 
+                             wrap='word',
+                             relief='flat', 
+                             borderwidth=0,
+                             height=8,
+                             selectbackground='#0f3460')
         
         scroll_instr = ttk.Scrollbar(text_frame, orient='vertical', command=instr_text.yview)
         instr_text.configure(yscrollcommand=scroll_instr.set)
         
         instruction = """
-╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║                                         ПОДРОБНАЯ ИНСТРУКЦИЯ                                                 ║
-╠═══════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
-║                                                                                                               ║
-║  📌 О ПРОГРАММЕ                                                                                               ║
-║  ─────────────                                                                                                ║
-║  Expense Tracker - это приложение для учёта личных расходов. Оно помогает отслеживать,                        ║
-║  сколько и на что вы тратите деньги, анализировать расходы по категориям и сохранять историю.                ║
-║                                                                                                               ║
-║  🎯 ОСНОВНЫЕ ФУНКЦИИ:                                                                                         ║
-║  ─────────────────                                                                                            ║
-║  • Добавление расходов (сумма, категория, дата)                                                               ║
-║  • Просмотр всех расходов в виде таблицы                                                                      ║
-║  • Фильтрация по категории и периоду дат                                                                      ║
-║  • Подсчёт суммы расходов за выбранный период                                                                 ║
-║  • Статистика по категориям                                                                                   ║
-║  • Сохранение и загрузка данных в JSON                                                                        ║
-║                                                                                                               ║
-║  ════════════════════════════════════════════════════════════════════════════════════════════════════════════ ║
-║                                                                                                               ║
-║  1️⃣  КАК ДОБАВИТЬ РАСХОД                                                                                     ║
-║  ───────────────────────                                                                                      ║
-║                                                                                                               ║
-║     ШАГ 1: Введите СУММУ расхода в поле "Сумма (₽)"                                                          ║
-║            • Сумма должна быть положительным числом                                                          ║
-║            • Примеры: 500, 1250.50, 99.99                                                                   ║
-║            • Нельзя вводить буквы или отрицательные числа                                                    ║
-║                                                                                                               ║
-║     ШАГ 2: Выберите КАТЕГОРИЮ расхода из выпадающего списка                                                  ║
-║            • Доступные категории:                                                                             ║
-║              🍕 Еда - покупки продуктов, рестораны, кафе                                                     ║
-║              🚗 Транспорт - проезд, такси, бензин, билеты                                                    ║
-║              🎬 Развлечения - кино, игры, хобби, концерты                                                    ║
-║              💡 Коммунальные услуги - квартплата, свет, газ, вода                                            ║
-║              👕 Одежда - покупка одежды, обуви, аксессуаров                                                  ║
-║              💊 Здоровье - лекарства, врачи, спортзал                                                        ║
-║              📚 Образование - курсы, книги, репетиторы                                                       ║
-║              📌 Другое - всё, что не подходит под другие категории                                          ║
-║                                                                                                               ║
-║     ШАГ 3: Введите ДАТУ расхода в формате ГГГГ-ММ-ДД                                                         ║
-║            • Примеры: 2026-05-02, 2026-01-15                                                                ║
-║            • По умолчанию подставляется сегодняшняя дата                                                     ║
-║                                                                                                               ║
-║     ШАГ 4: Нажмите кнопку "ДОБАВИТЬ РАСХОД"                                                                  ║
-║            • Расход добавится в таблицу справа                                                               ║
-║            • Статистика обновится автоматически                                                              ║
-║            • Появится сообщение об успешном добавлении                                                       ║
-║                                                                                                               ║
-║  ════════════════════════════════════════════════════════════════════════════════════════════════════════════ ║
-║                                                                                                               ║
-║  2️⃣  КАК ИСПОЛЬЗОВАТЬ ФИЛЬТРАЦИЮ                                                                             ║
-║  ─────────────────────────────                                                                                ║
-║                                                                                                               ║
-║     ФИЛЬТР ПО КАТЕГОРИИ:                                                                                      ║
-║     • Выберите нужную категорию из списка (например, "🍕 Еда")                                               ║
-║     • Нажмите кнопку "ПРИМЕНИТЬ ФИЛЬТР"                                                                      ║
-║     • В таблице останутся только расходы выбранной категории                                                 ║
-║     • Статистика пересчитается для отфильтрованных данных                                                    ║
-║                                                                                                               ║
-║     ФИЛЬТР ПО ПЕРИОДУ ДАТ:                                                                                    ║
-║     • В поле "Дата от" укажите начальную дату (например, 2026-01-01)                                        ║
-║     • В поле "Дата до" укажите конечную дату (например, 2026-12-31)                                         ║
-║     • Нажмите "ПРИМЕНИТЬ ФИЛЬТР"                                                                             ║
-║     • В таблице останутся расходы за указанный период                                                        ║
-║                                                                                                               ║
-║     КОМБИНИРОВАННЫЙ ФИЛЬТР:                                                                                   ║
-║     • Можно фильтровать одновременно по категории и по датам                                                 ║
-║     • Например: категория "🍕 Еда" + период "2026-01-01" до "2026-01-31"                                    ║
-║     • Увидете все расходы на еду за январь 2026                                                              ║
-║                                                                                                               ║
-║     СБРОС ФИЛЬТРА:                                                                                           ║
-║     • Нажмите кнопку "СБРОСИТЬ ФИЛЬТР"                                                                       ║
-║     • Все фильтры отключатся                                                                                  ║
-║     • В таблице покажутся все расходы                                                                         ║
-║                                                                                                               ║
-║  ════════════════════════════════════════════════════════════════════════════════════════════════════════════ ║
-║                                                                                                               ║
-║  3️⃣  ЧТО ПОКАЗЫВАЕТ СТАТИСТИКА                                                                               ║
-║  ─────────────────────────────                                                                                ║
-║                                                                                                               ║
-║     Статистика обновляется АВТОМАТИЧЕСКИ при каждом действии и показывает:                                   ║
-║                                                                                                               ║
-║     • ВСЕГО ЗАПИСЕЙ - количество расходов в таблице (с учётом фильтра)                                      ║
-║                                                                                                               ║
-║     • ОБЩАЯ СУММА - сколько всего денег потрачено (с учётом фильтра)                                        ║
-║                                                                                                               ║
-║     • ПО КАТЕГОРИЯМ - сумма расходов по каждой категории                                                     ║
-║       Например: 🍕 Еда: 5000 ₽, 🚗 Транспорт: 2000 ₽                                                         ║
-║                                                                                                               ║
-║     • СРЕДНИЙ ЧЕК - средняя сумма одной покупки                                                              ║
-║                                                                                                               ║
-║     • МАКСИМАЛЬНАЯ ТРАТА - самая большая покупка                                                             ║
-║                                                                                                               ║
-║  ════════════════════════════════════════════════════════════════════════════════════════════════════════════ ║
-║                                                                                                               ║
-║  4️⃣  РАБОТА С JSON ФАЙЛАМИ                                                                                  ║
-║  ─────────────────────────                                                                                    ║
-║                                                                                                               ║
-║     СОХРАНЕНИЕ:                                                                                               ║
-║     • Нажмите кнопку "СОХРАНИТЬ В JSON"                                                                      ║
-║     • Все расходы сохранятся в файл expenses.json                                                            ║
-║     • Файл создаётся в папке с программой                                                                    ║
-║     • При следующем запуске данные загрузятся автоматически                                                  ║
-║                                                                                                               ║
-║     ЗАГРУЗКА:                                                                                                 ║
-║     • Нажмите кнопку "ЗАГРУЗИТЬ ИЗ JSON"                                                                     ║
-║     • Выберите нужный JSON файл                                                                               ║
-║     • Данные загрузятся и отобразятся в таблице                                                              ║
-║                                                                                                               ║
-║     ОЧИСТКА:                                                                                                  ║
-║     • Нажмите кнопку "ОЧИСТИТЬ ВСЁ"                                                                          ║
-║     • Подтвердите действие                                                                                    ║
-║     • Все расходы будут удалены                                                                               ║
-║                                                                                                               ║
-║  ════════════════════════════════════════════════════════════════════════════════════════════════════════════ ║
-║                                                                                                               ║
-║  5️⃣  ПРИМЕРЫ ИСПОЛЬЗОВАНИЯ                                                                                  ║
-║  ─────────────────────────                                                                                    ║
-║                                                                                                               ║
-║     ПРИМЕР 1: Добавление расхода                                                                              ║
-║     ─────────────────────────────────                                                                         ║
-║     • Сумма: 500                                                                                             ║
-║     • Категория: 🍕 Еда                                                                                      ║
-║     • Дата: 2026-05-02                                                                                       ║
-║     • Нажать "ДОБАВИТЬ РАСХОД"                                                                               ║
-║     • Результат: В таблице появилась запись, общая сумма увеличилась на 500 ₽                               ║
-║                                                                                                               ║
-║     ПРИМЕР 2: Фильтрация по категории                                                                         ║
-║     ───────────────────────────────────────────                                                               ║
-║     • Выбрать категорию "🚗 Транспорт" в фильтре                                                              ║
-║     • Нажать "ПРИМЕНИТЬ ФИЛЬТР"                                                                              ║
-║     • Результат: Показаны только расходы на транспорт                                                       ║
-║                                                                                                               ║
-║     ПРИМЕР 3: Анализ расходов за месяц                                                                       ║
-║     ──────────────────────────────────────────                                                               ║
-║     • В фильтре указать: от 2026-01-01 до 2026-01-31                                                        ║
-║     • Нажать "ПРИМЕНИТЬ ФИЛЬТР"                                                                              ║
-║     • Результат: Статистика показывает траты за январь                                                      ║
-║                                                                                                               ║
-║     ПРИМЕР 4: Сохранение и загрузка                                                                          ║
-║     ────────────────────────────────────────                                                                 ║
-║     • Добавить несколько расходов                                                                            ║
-║     • Нажать "СОХРАНИТЬ В JSON"                                                                              ║
-║     • Закрыть программу                                                                                       ║
-║     • Открыть программу снова                                                                                ║
-║     • Нажать "ЗАГРУЗИТЬ ИЗ JSON", выбрать файл                                                              ║
-║     • Результат: Все расходы восстановлены                                                                  ║
-║                                                                                                               ║
-║  ════════════════════════════════════════════════════════════════════════════════════════════════════════════ ║
-║                                                                                                               ║
-║  ⚠️  ЧАСТЫЕ ОШИБКИ И ИХ РЕШЕНИЕ                                                                              ║
-║  ──────────────────────────────────                                                                           ║
-║                                                                                                               ║
-║     ОШИБКА: "Сумма должна быть положительным числом"                                                        ║
-║     РЕШЕНИЕ: Введите число больше нуля, например: 100, 50.5                                                 ║
-║                                                                                                               ║
-║     ОШИБКА: "Неверный формат даты"                                                                           ║
-║     РЕШЕНИЕ: Используйте формат ГГГГ-ММ-ДД, например: 2026-05-02                                            ║
-║                                                                                                               ║
-║     ОШИБКА: "Не удалось сохранить файл"                                                                      ║
-║     РЕШЕНИЕ: Проверьте, есть ли у программы права на запись в папку                                         ║
-║                                                                                                               ║
-║     ОШИБКА: "Файл повреждён"                                                                                 ║
-║     РЕШЕНИЕ: Файл JSON испорчен. Удалите его и сохраните данные заново                                       ║
-║                                                                                                               ║
-║  ════════════════════════════════════════════════════════════════════════════════════════════════════════════ ║
-║                                                                                                               ║
-║  💡 ПОЛЕЗНЫЕ СОВЕТЫ                                                                                          ║
-║  ────────────────                                                                                             ║
-║                                                                                                               ║
-║  • Регулярно сохраняйте данные в JSON, чтобы не потерять их                                                  ║
-║  • Используйте фильтры для анализа трат по категориям                                                       ║
-║  • Следите за статистикой, чтобы контролировать бюджет                                                      ║
-║  • Добавляйте расходы сразу после покупки, чтобы ничего не забыть                                           ║
-║  • В конце месяца смотрите статистику, чтобы понять, на что уходят деньги                                   ║
-║                                                                                                               ║
-╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════╗
+║                    📖 КРАТКАЯ ИНСТРУКЦИЯ                   ║
+╠════════════════════════════════════════════════════════════╣
+║                                                            ║
+║  📌 КАК ДОБАВИТЬ РАСХОД:                                  ║
+║  1. Введите сумму (например: 500)                         ║
+║  2. Выберите категорию                                    ║
+║  3. Укажите дату (ГГГГ-ММ-ДД)                            ║
+║  4. Нажмите "ДОБАВИТЬ РАСХОД"                            ║
+║                                                            ║
+║  🔍 ФИЛЬТРАЦИЯ:                                            ║
+║  • Выберите категорию или укажите период дат              ║
+║  • Нажмите "ПРИМЕНИТЬ"                                    ║
+║  • Нажмите "СБРОСИТЬ" для отмены фильтра                  ║
+║                                                            ║
+║  📊 СТАТИСТИКА:                                            ║
+║  • Обновляется автоматически                              ║
+║  • Показывает общую сумму, средний чек,                   ║
+║    распределение по категориям                            ║
+║                                                            ║
+║  💾 РАБОТА С JSON:                                         ║
+║  • "СОХРАНИТЬ" - сохранить расходы в файл                 ║
+║  • "ЗАГРУЗИТЬ" - загрузить расходы из файла               ║
+║  • "ОЧИСТИТЬ" - удалить все данные                        ║
+║                                                            ║
+║  💡 СОВЕТЫ:                                                ║
+║  • Регулярно сохраняйте данные                            ║
+║  • Используйте фильтры для анализа                        ║
+║  • Добавляйте расходы сразу после покупки                 ║
+║                                                            ║
+║  ⚠️ ВАЖНО:                                                 ║
+║  • Формат даты: ГГГГ-ММ-ДД (2026-05-02)                  ║
+║  • Сумма: только положительные числа                      ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
 
-                                    © Садыкова Назгуль Филюзовна, 9 класс, 2026
+        © Садыкова Назгуль, 9 класс, 2026
         """
         
         instr_text.insert('1.0', instruction)
@@ -502,31 +372,33 @@ class ExpenseTracker:
             category_totals[cat] = sum(e['amount'] for e in filtered if e['category'] == cat)
         
         stats = f"""
-╔════════════════════════════════════════╗
-║         📊 СТАТИСТИКА                  ║
-╠════════════════════════════════════════╣
-║                                        ║
-║  📋 ВСЕГО ЗАПИСЕЙ: {count:>4}                     ║
-║                                        ║
-║  💰 ОБЩАЯ СУММА:                       ║
-║     {total:>12.2f} ₽                   ║
-║                                        ║
-║  📊 ПО КАТЕГОРИЯМ:                     ║
+╔════════════════════════════════════╗
+║         📊 СТАТИСТИКА              ║
+╠════════════════════════════════════╣
+║                                    ║
+║  📋 ЗАПИСЕЙ: {count:>4}                     ║
+║                                    ║
+║  💰 ОБЩАЯ СУММА:                   ║
+║     {total:>10.2f} ₽               ║
+║                                    ║
+║  📊 ПО КАТЕГОРИЯМ:                 ║
 """
         
         for cat, summ in category_totals.items():
             if summ > 0:
-                stats += f"     {cat}: {summ:>9.2f} ₽\n"
+                # Сокращаем название категории для компактности
+                cat_short = cat.split(' ')[1] if len(cat.split(' ')) > 1 else cat
+                stats += f"     {cat_short}: {summ:>8.2f} ₽\n"
         
         stats += f"""
-║                                        ║
-║  📈 СРЕДНИЙ ЧЕК:                       ║
-║     {avg:>12.2f} ₽                   ║
-║                                        ║
-║  🔥 МАКСИМАЛЬНАЯ ТРАТА:               ║
-║     {max_expense:>12.2f} ₽                   ║
-║                                        ║
-╚════════════════════════════════════════╝
+║                                    ║
+║  📈 СРЕДНИЙ ЧЕК:                   ║
+║     {avg:>10.2f} ₽                 ║
+║                                    ║
+║  🔥 МАКС. ТРАТА:                   ║
+║     {max_expense:>10.2f} ₽         ║
+║                                    ║
+╚════════════════════════════════════╝
 """
         
         self.stats_text.insert('1.0', stats)
